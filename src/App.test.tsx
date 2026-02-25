@@ -9,7 +9,7 @@ describe('password checker', () => {
     expect(input).toHaveValue('')
     const strength = screen.getByTestId('password-strength')
     expect(strength).toHaveTextContent('Weak Password')
-    expect(strength).toHaveStyle({ color: 'rgb(255, 0, 0)' })
+    expect(strength).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' })
   })
 
   it('initial render shows toggle button as "Show Password" and input type is password', () => {
@@ -48,11 +48,11 @@ describe('password checker', () => {
       render(<App />)
       const strength = screen.getByTestId('password-strength')
       expect(strength).toHaveTextContent('Weak Password')
-      expect(strength).toHaveStyle({ color: 'rgb(255, 0, 0)' })
+      expect(strength).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' })
       const input = screen.getByTestId('password-input')
       await user.type(input, 'weak')
       expect(strength).toHaveTextContent('Weak Password')
-      expect(strength).toHaveStyle({ color: 'rgb(255, 0, 0)' })
+      expect(strength).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' })
     })
 
     // test 3 to 4 case
@@ -61,11 +61,11 @@ describe('password checker', () => {
       render(<App />)
       const strength = screen.getByTestId('password-strength')
       expect(strength).toHaveTextContent('Weak Password')
-      expect(strength).toHaveStyle({ color: 'rgb(255, 0, 0)' })
+      expect(strength).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' })
       const input = screen.getByTestId('password-input')
       await user.type(input, 'Medium1')
       expect(strength).toHaveTextContent('Medium Password')
-      expect(strength).toHaveStyle({ color: 'rgb(255, 165, 0)' })
+      expect(strength).toHaveStyle({ backgroundColor: 'rgb(255, 165, 0)' })
     })
 
     // test 5 case
@@ -74,11 +74,11 @@ describe('password checker', () => {
       render(<App />)
       const strength = screen.getByTestId('password-strength')
       expect(strength).toHaveTextContent('Weak Password')
-      expect(strength).toHaveStyle({ color: 'rgb(255, 0, 0)' })
+      expect(strength).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' })
       const input = screen.getByTestId('password-input')
       await user.type(input, 'StrongP@ss1')
       expect(strength).toHaveTextContent('Strong Password')
-      expect(strength).toHaveStyle({ color: 'rgb(0, 128, 0)' })
+      expect(strength).toHaveStyle({ backgroundColor: 'rgb(0, 128, 0)' })
     })
 
     // test that all cases work in sequence
@@ -90,15 +90,15 @@ describe('password checker', () => {
 
       await user.type(input, 'weak')
       expect(strength).toHaveTextContent('Weak Password')
-      expect(strength).toHaveStyle({ color: 'rgb(255, 0, 0)' })
+      expect(strength).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' })
 
       await user.type(input, 'M1')
       expect(strength).toHaveTextContent('Medium Password')
-      expect(strength).toHaveStyle({ color: 'rgb(255, 165, 0)' })
+      expect(strength).toHaveStyle({ backgroundColor: 'rgb(255, 165, 0)' })
 
       await user.type(input, '@0')
       expect(strength).toHaveTextContent('Strong Password')
-      expect(strength).toHaveStyle({ color: 'rgb(0, 128, 0)' })
+      expect(strength).toHaveStyle({ backgroundColor: 'rgb(0, 128, 0)' })
     })
   })
 })
